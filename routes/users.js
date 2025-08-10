@@ -1,5 +1,6 @@
 import express from "express";
 import passport from "passport";
+import { checkAuthentication } from "../config/passport.js";
 import { dashboard } from "../controllers/dashBoardController.js";
 import { downloadCSVReport } from "../controllers/reportController.js";
 
@@ -16,10 +17,10 @@ import {
 const router = express.Router();
 
 // router for checking up the profile
-router.get("/profile", passport.checkAuthentication, profile);
+router.get("/profile", checkAuthentication, profile);
 
 //updating user profile
-router.post("/update", passport.checkAuthentication, updateUser);
+router.post("/update", checkAuthentication, updateUser);
 
 // route for dashboard
 router.get("/dashboard", dashboard);

@@ -52,22 +52,19 @@ passport.deserializeUser(function (id, done) {
 });
 
 // check if user authenticated
-passport.checkAuthentication = function (req, res, next) {
-  // if the user is signed in, then pass on the request to the next function
+
+export function checkAuthentication(req, res, next) {
   if (req.isAuthenticated()) {
     return next();
   }
-
-  // redirecting the user
   return res.redirect("/");
-};
+}
 
-passport.setAuthenticatedUser = function (req, res, next) {
-  // if user is authenticated that store the user in req
+export function setAuthenticatedUser(req, res, next) {
   if (req.isAuthenticated()) {
     res.locals.user = req.user;
   }
   next();
-};
+}
 
 export default passport;

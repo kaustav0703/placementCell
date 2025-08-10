@@ -2,7 +2,7 @@ import express from "express";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 const app = express();
-const port = process.env.PORT || 8000;
+const PORT = process.env.PORT || 8000;
 import connectToDB from "./config/mongoose.js";
 import dotenv from "dotenv";
 
@@ -17,10 +17,7 @@ app.use(
 // used for sessions
 import session from "express-session";
 import passport from "passport";
-import passportLocal from "./config/passport.js";
-
-import MongoStore from "connect-mongo";
-
+import { setAuthenticatedUser } from "./config/passport.js";
 app.use(cookieParser());
 
 // set up view engine
@@ -42,7 +39,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 // sets the authenticated user in the response
-app.use(passport.setAuthenticatedUser);
+app.use(setAuthenticatedUser);
 
 // using express routers
 import appRoutes from "./routes/index.js"
@@ -56,7 +53,7 @@ connectToDB()
   .then(() => {
     console.log("succesfully connected to database");
     // listening to the port 8000;
-    app.listen(port, (err) => {
+    app.listen(PORT, (err) => {
       if (err) {
         console.log("error in starting the server", err);
         return;
